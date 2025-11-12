@@ -1,0 +1,38 @@
+<% layout('layouts/boilerplate') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">Add New Product</h2>
+  <form  action="/products/<%=foundproduct._id%>?_method=PATCH" method="POST">
+    <!-- Name -->
+    <div class="mb-3">
+      <label for="name" class="form-label">Product Name</label>
+      <input type="text" class="form-control" id="name" name="name" value="<%=foundproduct.name%>">
+    </div>
+
+    <!-- Image -->
+    <div class="mb-3">
+      <label for="img" class="form-label">Product Image</label>
+      <input type="text" class="form-control" id="img" name="img" value="<%=foundproduct.img%>">
+    </div>
+
+    <!-- Price -->
+    <div class="mb-3">
+      <label for="price" class="form-label">Price (₹)</label>
+      <input type="number" class="form-control" id="price" name="price" value="<%=foundproduct.price%>">
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label for="desc" class="form-label">Description</label>
+      <textarea class="form-control" id="desc" name="desc" rows="3" placeholder="Enter product description" required><%=foundproduct.desc%></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn btn-dark w-100">Edit</button>
+  </form>
+</div>
+
+    
+</body>
+</html>

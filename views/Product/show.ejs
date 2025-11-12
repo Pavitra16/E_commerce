@@ -1,0 +1,75 @@
+<% layout('layouts/boilerplate') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-5">
+  <div class="row g-5 align-items-start">
+    
+    <!-- Product Section -->
+    <div class="col-lg-6">
+      <div class="card shadow-lg border-0 rounded-3 h-100">
+        <img src="<%=foundproduct.img%>" class="card-img-top rounded-top" alt="<%=foundproduct.name%>">
+        <div class="card-body text-center">
+          <h3 class="card-title fw-bold mb-3"><%=foundproduct.name%></h3>
+          <h5 class="text-success mb-2">₹<%=foundproduct.price%></h5>
+          <p class="text-muted mb-3"><%=foundproduct.desc%></p>
+          <div class="d-flex justify-content-center gap-3">
+            <a href="/products/<%=foundproduct._id%>/edit" class="btn btn-sm btn-light">Edit</a>
+            <a href="#" class="btn btn-dark px-4">Add to Cart</a>
+            <a href="#" class="btn btn-primary px-4">Buy Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Section -->
+    <div class="col-lg-4">
+      <h1 class="display-5">Leave a Review</h1>
+      <form action="/products/<%=foundproduct._id%>/review" method="POST">
+        <div >
+           <fieldset class="starability-basic">
+  <legend>First rating:</legend>
+  <input type="radio" id="no-rate" class="input-no-rate" name="rating" value="0" checked aria-label="No rating." />
+  <input type="radio" id="first-rate1" name="rating" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="rating" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="rating" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="rating" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="rating" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="comment">Commnents:</label>
+            <textarea class="form-control" row="5" id="comment" name="comment">
+                </textarea>
+        </div>
+        <button class="btn btn-sm btn-success">Add Review</button>
+      </form>
+    </div>
+    <div class="my-3">
+        <%for(let review of foundproduct.reviews){%>
+        <div class="card mt-3" >
+          <p class="card-title mx-3 ">
+   <%if (review.createdAt){%>
+    <%=review.createdAt.toDateString()%>
+  <% } %>
+  </p>
+  <p class="starability-result" data-rating="<%=review.rating%>">
+    Rated:<%=review.rating%>
+  </p>
+  <div class="card-body">
+    
+    <p class="card-text">Comment: <%=review.comment%></p>
+    <a href="#" class="btn btn-primary">Delete</a>
+  </div>
+</div>
+<%}%>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
